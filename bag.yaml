@@ -2,11 +2,15 @@ name: temporal
 description: Temporal workflow orchestration — lifecycle, schedules, task
   queues, cloud management
 
-instructions: |
-  Use temporal MCP tools for workflow lifecycle operations (start, signal, query,
-  cancel, terminate), schedule management, and workflow inspection.
-  Use temporal_* CLI tools for task queue inspection, namespace administration,
-  dev server management, cluster health, and Temporal Cloud operations.
+context:
+  temporal:
+    description: Instructions for the temporal bag
+    load: always
+    text: |
+      Use temporal MCP tools for workflow lifecycle operations (start, signal, query,
+      cancel, terminate), schedule management, and workflow inspection.
+      Use temporal_* CLI tools for task queue inspection, namespace administration,
+      dev server management, cluster health, and Temporal Cloud operations.
 
 mcp-servers:
   # Connects to localhost:7233 by default (temporal server start-dev).
