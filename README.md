@@ -2,6 +2,8 @@
 
 Temporal workflow orchestration — lifecycle management, schedules, task queues, and cloud operations.
 
+> **Note:** This bag is for managing **external Temporal clusters** (local `temporal server start-dev` instances, self-hosted clusters, and Temporal Cloud). It is distinct from Barry's built-in QuickJS durable workflows (`workflows.ts` / `activities.ts`, managed via `barry workflow`).
+
 ## Tools
 
 - `temporal_status` — check temporal CLI installation, version, and cloud auth status

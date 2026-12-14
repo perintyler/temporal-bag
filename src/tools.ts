@@ -12,6 +12,7 @@ export const temporalStatus = defineTool({
   description:
     "Check whether the temporal CLI is installed, its version, and cloud auth status.",
   schema: {},
+  paths: [],
   handler: async () => {
     const installed = await isTemporalCliInstalled();
     if (!installed) {
@@ -53,6 +54,7 @@ export const temporalServerStartDev = defineTool({
     logLevel: z.enum(["debug", "info", "warn", "error"]).optional().describe("Log level (default: warn)"),
     namespace: z.string().optional().describe("Default namespace (default: default)"),
   },
+  paths: ["dbFilename"],
   handler: async ({ port, httpPort, uiPort, dbFilename, logLevel, namespace }) => {
     const args = ["server", "start-dev"];
     if (port) args.push("--port", String(port));
@@ -110,6 +112,7 @@ export const temporalServerStatus = defineTool({
   schema: {
     address: z.string().optional().describe("Server address to check (default: localhost:7233)"),
   },
+  paths: [],
   handler: async ({ address }) => {
     const addr = address ?? "localhost:7233";
     try {
@@ -141,6 +144,7 @@ export const temporalTaskQueueDescribe = defineTool({
     namespace: z.string().optional().describe("Temporal namespace (default: from TEMPORAL_NAMESPACE env)"),
     address: z.string().optional().describe("Server address (default: from TEMPORAL_ADDRESS env)"),
   },
+  paths: [],
   handler: async ({ taskQueue, namespace, address }) => {
     const args = ["task-queue", "describe", "--task-queue", taskQueue, "-o", "json"];
     if (namespace) args.push("--namespace", namespace);
@@ -165,6 +169,7 @@ export const temporalNamespaceList = defineTool({
   schema: {
     address: z.string().optional().describe("Server address (default: from TEMPORAL_ADDRESS env)"),
   },
+  paths: [],
   handler: async ({ address }) => {
     const args = ["operator", "namespace", "list", "-o", "json"];
     if (address) args.push("--address", address);
@@ -187,6 +192,7 @@ export const temporalNamespaceDescribe = defineTool({
     namespace: z.string().describe("Namespace name"),
     address: z.string().optional().describe("Server address (default: from TEMPORAL_ADDRESS env)"),
   },
+  paths: [],
   handler: async ({ namespace: ns, address }) => {
     const args = ["operator", "namespace", "describe", "--namespace", ns, "-o", "json"];
     if (address) args.push("--address", address);
@@ -210,6 +216,7 @@ export const temporalClusterHealth = defineTool({
   schema: {
     address: z.string().optional().describe("Server address (default: from TEMPORAL_ADDRESS env)"),
   },
+  paths: [],
   handler: async ({ address }) => {
     const args = ["operator", "cluster", "health"];
     if (address) args.push("--address", address);
@@ -227,6 +234,7 @@ export const temporalClusterDescribe = defineTool({
   schema: {
     address: z.string().optional().describe("Server address (default: from TEMPORAL_ADDRESS env)"),
   },
+  paths: [],
   handler: async ({ address }) => {
     const args = ["operator", "cluster", "describe", "-o", "json"];
     if (address) args.push("--address", address);
@@ -252,6 +260,7 @@ export const temporalWorkflowCount = defineTool({
     namespace: z.string().optional().describe("Temporal namespace"),
     address: z.string().optional().describe("Server address"),
   },
+  paths: [],
   handler: async ({ query, namespace, address }) => {
     const args = ["workflow", "count", "-o", "json"];
     if (query) args.push("--query", query);
@@ -275,6 +284,7 @@ export const temporalEnvList = defineTool({
   description:
     "List configured temporal CLI environments (named connection profiles).",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runTemporalCli(["env", "list"]);
     return { output };
@@ -290,6 +300,7 @@ export const temporalCloudWhoami = defineTool({
   description:
     "Display the current authenticated Temporal Cloud identity — user or service account, associated API key.",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runTemporalCli(["cloud", "whoami", "-o", "json"]);
     try {
@@ -307,6 +318,7 @@ export const temporalCloudNamespaceList = defineTool({
   description:
     "List all Temporal Cloud namespaces in your account.",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runTemporalCli(["cloud", "namespace", "list", "-o", "json"]);
     try {
@@ -326,6 +338,7 @@ export const temporalCloudNamespaceGet = defineTool({
   schema: {
     namespace: z.string().describe("Cloud namespace name (e.g. my-namespace.my-account)"),
   },
+  paths: [],
   handler: async ({ namespace: ns }) => {
     const output = await runTemporalCli(["cloud", "namespace", "get", "--namespace", ns, "-o", "json"]);
     try {
@@ -343,6 +356,7 @@ export const temporalCloudAccount = defineTool({
   description:
     "Get Temporal Cloud account information.",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runTemporalCli(["cloud", "account", "get", "-o", "json"]);
     try {

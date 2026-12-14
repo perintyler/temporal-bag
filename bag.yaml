@@ -46,6 +46,5 @@ dependencies:
 bounds:
   query-only:
     description: "Temporal workflow inspection and monitoring only"
-    bound:
-      tools:
-        allow: [ temporal:read, temporalctl:read ]
+    tools:
+      allow: [ temporal:read, temporalctl:read ]

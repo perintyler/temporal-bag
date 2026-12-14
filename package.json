@@ -15,5 +15,8 @@
   },
   "scripts": {
     "test": "vitest run"
+  },
+  "barry": {
+    "sdkContractVersion": 3
   }
 }
